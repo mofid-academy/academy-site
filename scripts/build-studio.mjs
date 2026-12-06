@@ -17,7 +17,7 @@ const [routing, loader] = await Promise.all(
 );
 const portal = JSON.parse(await readFile(join(source, 'portal-config.json'), 'utf8'));
 if (portal.enabled !== true) throw Error('The Studio portal must be enabled');
-portal.apiUrl = 'https://azmoon21.app.n8n.cloud/webhook/mofid-learning-portal';
+portal.apiUrl = 'https://azmoon21final.app.n8n.cloud/webhook/mofid-learning-portal';
 const portalOrigin = new URL(portal.apiUrl).origin;
 
 function replaceOnce(text, before, after, name) {
