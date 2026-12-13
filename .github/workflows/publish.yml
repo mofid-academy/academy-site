@@ -34,20 +34,10 @@ jobs:
           persist-credentials: false
           path: deployment
 
-      - name: Fetch current Learning Studio
-        if: vars.ACADEMY_STUDIO_ON_DOMAIN != 'false'
-        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-        with:
-          repository: mofid-academy/learning-studio
-          ref: main
-          persist-credentials: false
-          path: studio-upstream
-
       - name: Assemble Academy pages
         id: site
         env:
           EXAM_ON_DOMAIN: ${{ vars.ACADEMY_EXAM_ON_DOMAIN || 'true' }}
-          STUDIO_ON_DOMAIN: ${{ vars.ACADEMY_STUDIO_ON_DOMAIN || 'true' }}
           VIDEO_ON_DOMAIN: ${{ vars.ACADEMY_VIDEO_ON_DOMAIN || 'true' }}
         run: |
           set -eu
@@ -65,9 +55,9 @@ jobs:
           site = Path("site")
           existing_site = "https://mofid-academy.github.io"
 
-          def forward(path, title):
-              # Temporary entry for a section whose API still uses the existing origin.
-              upstream_path = path.removesuffix("index.html") if path.endswith("/index.html") else path
+          def forward(path, title, upstream_path=None):
+              if upstream_path is None:
+                  upstream_path = path.removesuffix("index.html") if path.endswith("/index.html") else path
               destination = existing_site + "/" + upstream_path
               link = html.escape(destination, quote=True)
               title = html.escape(title)
@@ -102,9 +92,8 @@ jobs:
               forward("Academy-Exam/Admin/index.html", "پنل ساخت و مدیریت آزمون")
               forward("Academy-Exam/Admin/secure.html", "پنل ساخت و مدیریت آزمون")
 
-          if not enabled("STUDIO_ON_DOMAIN"):
-              forward("learning-studio/index.html", "مفید استودیو")
-              forward("learning-studio/admin.html", "مدیریت مفید استودیو")
+          forward("learning-studio/index.html", "مفید استودیو", "learning-studio/academy/")
+          forward("learning-studio/admin.html", "مدیریت مفید استودیو", "learning-studio/academy/admin.html")
 
           if enabled("VIDEO_ON_DOMAIN"):
               shutil.copytree(
@@ -115,10 +104,6 @@ jobs:
               forward("videoo/index.html", "ویدیوهای آموزشی")
               forward("videoo/admin.html", "مدیریت ویدیوهای آموزشی")
           PY
-
-          if [ "$STUDIO_ON_DOMAIN" = true ]; then
-            node deployment/scripts/build-studio.mjs studio-upstream site/learning-studio deployment/scripts/studio-domain-client.js
-          fi
 
           python3 deployment/scripts/optimize-academy-site.py site
 
