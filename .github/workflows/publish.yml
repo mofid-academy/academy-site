@@ -28,6 +28,18 @@ jobs:
           persist-credentials: false
           path: upstream
 
+      - name: Fetch the current Studio portal
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: mofid-academy/learning-studio
+          ref: main
+          persist-credentials: false
+          path: studio
+          sparse-checkout: |
+            academy
+            chunks
+            pdf
+
       - name: Fetch the deployment scripts
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
         with:
@@ -42,7 +54,7 @@ jobs:
         run: |
           set -eu
           mkdir site
-          cp -a upstream/index.html upstream/academy-assets site/
+          cp -a upstream/index.html upstream/academy-assets upstream/home upstream/login site/
 
           python3 - <<'PY'
           import html
@@ -58,7 +70,7 @@ jobs:
           def forward(path, title, upstream_path=None):
               if upstream_path is None:
                   upstream_path = path.removesuffix("index.html") if path.endswith("/index.html") else path
-              destination = existing_site + "/" + upstream_path
+              destination = ("" if path.startswith("learning-studio/") else existing_site) + "/" + upstream_path
               link = html.escape(destination, quote=True)
               title = html.escape(title)
               page = site / path
@@ -105,7 +117,30 @@ jobs:
               forward("videoo/admin.html", "مدیریت ویدیوهای آموزشی")
           PY
 
-          python3 deployment/scripts/optimize-academy-site.py site
+          # Preserve the upstream authentication and entry loaders intact.
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          site = Path("site")
+          studio = site / "learning-studio"
+          for name in ("academy", "chunks", "pdf"):
+              shutil.copytree(Path("studio") / name, studio / name)
+          for name in ("academy-skin.css", "portal.css", "presentation-preview.html",
+                       "studio-routing.js", "studio-loader.js", "teaching-presentation.js"):
+              shutil.copyfile(Path("studio") / name, studio / name)
+          for path in ("home/index.html", "academy-assets/navigation.js", "Academy-Exam/Admin/base.html"):
+              page = site / path
+              if not page.exists():
+                  continue
+              text = page.read_text(encoding="utf-8")
+              for route in ("/learning-studio/", "/Academy-Exam/"):
+                  text = text.replace("https://mofid-academy.github.io" + route, "https://emofidacademy.ir" + route)
+              page.write_text(text, encoding="utf-8")
+          for path in ("academy-assets/central-session.mjs", "home/index.html",
+                       "learning-studio/academy/index.html", "learning-studio/chunks/v2-39.txt"):
+              if not (site / path).is_file():
+                  raise SystemExit("Missing required page asset: " + path)
+          PY
 
           revision=$(find site -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)
           printf '%s\n' "$revision" > site/academy-release.txt
