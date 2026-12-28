@@ -9,4 +9,4 @@ The owner session card opens /?account=sessions on the current domain.
 
 ## Studio deployment
 
-Both /learning-studio/academy/ and /learning-studio/academy/admin.html use the same studio-loader.js from mofid-academy/learning-studio. Publish the loader with both versioned entry pages so the right-hand navigation, profile illustrations and course actions stay in sync across domains. The profile illustrations are rendered locally without requesting an external avatar service.
+Both /learning-studio/academy/ and /learning-studio/academy/admin.html use the same studio-loader.js from mofid-academy/learning-studio. Publish the loader with both versioned entry pages so the right-hand navigation, profile illustrations and course actions stay in sync across domains. The faceless headset icons use a local color palette without requesting an external avatar service. Both Studio panels use the RTL arrow-fill action to resume a course.
