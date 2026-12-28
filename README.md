@@ -9,4 +9,9 @@ The owner session card opens /?account=sessions on the current domain.
 
 ## Studio deployment
 
-Both /learning-studio/academy/ and /learning-studio/academy/admin.html use the same studio-loader.js from mofid-academy/learning-studio. Publish the loader with both versioned entry pages so the right-hand navigation, profile illustrations and course actions stay in sync across domains. The faceless headset icons use a local color palette without requesting an external avatar service. Both Studio panels use the RTL arrow-fill action to resume a course.
+Both /learning-studio/academy/ and /learning-studio/academy/admin.html use the same studio-loader.js from mofid-academy/learning-studio. Publish the loader with both versioned entry pages so the right-hand navigation, profile illustrations and course actions stay in sync across domains. Neutral head-and-shoulders icons use a local color palette without requesting an external avatar service. Both Studio panels use the RTL arrow-fill action to resume a course.
+
+
+## Video administration and mobile home
+
+Publish /videoo/admin.html with portal.mjs, admin-board.mjs and admin-board.css. The overview reads the shared catalog and uses the report-protected video_overview action for unique viewers and watched time. Student playback keeps its existing entry. The mobile home header gives the theme control and account actions separate grid cells.
