@@ -15,3 +15,7 @@ Both /learning-studio/academy/ and /learning-studio/academy/admin.html use the s
 ## Video administration and mobile home
 
 Publish /videoo/admin.html with portal.mjs, admin-board.mjs and admin-board.css. The overview reads the shared catalog and uses the report-protected video_overview action for unique viewers and watched time. Student playback keeps its existing entry. The mobile home header gives the theme control and account actions separate grid cells.
+
+## Phone layouts
+
+At screen widths up to 640 CSS pixels, the participant and administration entries use the phone styles in /academy-assets/. The Studio skin conditionally imports the phone navigation and course styles for both roles. The exam player and its separate admin iframe load their own styles when the entries rebuild the documents. Keep /Academy-Exam/Admin/phone-board.js with the admin extensions. It delegates to the existing question, results and archive actions. The exam counts use the loaded question bank.
