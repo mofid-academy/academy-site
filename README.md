@@ -19,3 +19,7 @@ Publish /videoo/admin.html with portal.mjs, admin-board.mjs and admin-board.css.
 ## Phone layouts
 
 At screen widths up to 640 CSS pixels, the participant and administration entries use the phone styles in /academy-assets/. The Studio skin conditionally imports the phone navigation and course styles for both roles. The exam player and its separate admin iframe load their own styles when the entries rebuild the documents. Keep /Academy-Exam/Admin/phone-board.js with the admin extensions. It delegates to the existing question, results and archive actions. The exam counts use the loaded question bank.
+
+## Studio course handouts
+
+Publish `academy/handout.js` alongside the Studio entry pages and `studio-routing.js`. The browser generates the PDF from authorized course material on demand. Keep course files out of the public site bundle.
