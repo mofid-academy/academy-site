@@ -31,3 +31,7 @@ Keep `academy-assets/constellation.css` and `academy-assets/constellation.svg` t
 Keep the exam stopwatch and bundled Supabase browser module with its license under `academy-assets`. The entry pages preload Pinar VF and the local module. The lighting stylesheet includes the background rules so it can render without a nested stylesheet request.
 
 Keep the shared theme styles, loading screen and transparent stopwatch artwork synchronized with the upstream Academy bundle. The video entry pages preload the local client and Pinar font.
+
+## Academy release checks
+
+Mirror all Studio chunks, including the deferred PDF resources and the worker under pdf/. Test the Persian login, a transient identity lookup failure, and both Studio roles. The player regression test in videoo/tests/watch-regression.test.mjs verifies that watch ranges continue past a saved heartbeat and exclude seeks.
