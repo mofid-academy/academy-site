@@ -37,3 +37,5 @@ Keep the shared theme styles, loading screen and transparent stopwatch artwork s
 Mirror all Studio chunks, including the deferred PDF resources and the worker under pdf/. Test the Persian login, a transient identity lookup failure, and both Studio roles. The player regression test in videoo/tests/watch-regression.test.mjs verifies that watch ranges continue past a saved heartbeat and exclude seeks.
 
 On both hosts, verify that the exam editor reads /Academy-Exam/base.html after route rewriting and shows the published model without uploading a draft.
+
+Verify exam view permission on direct entry and from the Studio and video menus using a restricted colleague account. Confirm that no exam starts during the check.
