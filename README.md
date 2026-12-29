@@ -23,3 +23,7 @@ At screen widths up to 640 CSS pixels, the participant and administration entrie
 ## Studio course handouts
 
 Publish `academy/handout.js` alongside the Studio entry pages and `studio-routing.js`. The browser generates the PDF from authorized course material on demand. Keep course files out of the public site bundle.
+
+## Shared visual assets
+
+Keep `academy-assets/constellation.css` and `academy-assets/constellation.svg` together when mirroring the site. The shared lighting and loading screens use these assets.
