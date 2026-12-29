@@ -39,3 +39,4 @@ Mirror all Studio chunks, including the deferred PDF resources and the worker un
 On both hosts, verify that the exam editor reads /Academy-Exam/base.html after route rewriting and shows the published model without uploading a draft.
 
 Verify exam view permission on direct entry and from the Studio and video menus using a restricted colleague account. Confirm that no exam starts during the check.
+Check the exam access notice at 390px on both sites.
