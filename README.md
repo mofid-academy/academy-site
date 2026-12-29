@@ -30,4 +30,4 @@ Keep `academy-assets/constellation.css` and `academy-assets/constellation.svg` t
 
 Keep the exam stopwatch and bundled Supabase browser module with its license under `academy-assets`. The entry pages preload Pinar VF and the local module. The lighting stylesheet includes the background rules so it can render without a nested stylesheet request.
 
-The shared entry page uses a single one-time-code input with six visual cells for existing authenticator challenges. Publish it together with the theme styles and the transparent stopwatch artwork.
+Keep the shared theme styles, loading screen and transparent stopwatch artwork synchronized with the upstream Academy bundle. The video entry pages preload the local client and Pinar font.
