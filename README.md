@@ -27,3 +27,5 @@ Publish `academy/handout.js` alongside the Studio entry pages and `studio-routin
 ## Shared visual assets
 
 Keep `academy-assets/constellation.css` and `academy-assets/constellation.svg` together when mirroring the site. The shared lighting and loading screens use these assets.
+
+Keep the exam stopwatch and bundled Supabase browser module with its license under `academy-assets`. The entry pages preload Pinar VF and the local module. The lighting stylesheet includes the background rules so it can render without a nested stylesheet request.
